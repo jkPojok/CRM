@@ -7,23 +7,32 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('crm', '0002_alter_appointment_doctor_alter_appointment_patient_and_more'),
+        ("crm", "0002_alter_appointment_doctor_alter_appointment_patient_and_more"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='doctor',
-            name='email',
+            model_name="doctor",
+            name="email",
             field=models.EmailField(max_length=254, unique=True),
         ),
         migrations.AlterField(
-            model_name='patient',
-            name='email',
+            model_name="patient",
+            name="email",
             field=models.EmailField(max_length=254, unique=True),
         ),
         migrations.AlterField(
-            model_name='patient',
-            name='phone_number',
-            field=models.CharField(max_length=20, unique=True, validators=[django.core.validators.RegexValidator(message="Phone number must follow the format: '+71234567890'", regex='^\\+7\\d{10}$')]),
+            model_name="patient",
+            name="phone_number",
+            field=models.CharField(
+                max_length=20,
+                unique=True,
+                validators=[
+                    django.core.validators.RegexValidator(
+                        message="Phone number must follow the format: '+71234567890'",
+                        regex="^\\+7\\d{10}$",
+                    )
+                ],
+            ),
         ),
     ]

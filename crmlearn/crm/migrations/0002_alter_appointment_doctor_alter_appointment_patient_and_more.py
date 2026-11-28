@@ -7,23 +7,40 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('crm', '0001_initial'),
+        ("crm", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='appointment',
-            name='doctor',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='appointments', to='crm.doctor'),
+            model_name="appointment",
+            name="doctor",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="appointments",
+                to="crm.doctor",
+            ),
         ),
         migrations.AlterField(
-            model_name='appointment',
-            name='patient',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='appointments', to='crm.patient'),
+            model_name="appointment",
+            name="patient",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="appointments",
+                to="crm.patient",
+            ),
         ),
         migrations.AlterField(
-            model_name='appointment',
-            name='status',
-            field=models.CharField(choices=[('AC', 'Active'), ('CP', 'Completed'), ('CN', 'Canceled'), ('MV', 'Moved')], default='AC', max_length=11),
+            model_name="appointment",
+            name="status",
+            field=models.CharField(
+                choices=[
+                    ("AC", "Active"),
+                    ("CP", "Completed"),
+                    ("CN", "Canceled"),
+                    ("MV", "Moved"),
+                ],
+                default="AC",
+                max_length=11,
+            ),
         ),
     ]

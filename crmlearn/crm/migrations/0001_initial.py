@@ -8,40 +8,96 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Doctor',
+            name="Doctor",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('first_name', models.CharField(max_length=30)),
-                ('last_name', models.CharField(max_length=30)),
-                ('speciality', models.CharField(max_length=30)),
-                ('email', models.EmailField(max_length=254)),
-                ('employment_status', models.CharField(choices=[('AC', 'Active'), ('FR', 'Fired'), ('OV', 'On vacation'), ('SL', 'Sick leave'), ('IN', 'intern')], default='AC', max_length=11)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("first_name", models.CharField(max_length=30)),
+                ("last_name", models.CharField(max_length=30)),
+                ("speciality", models.CharField(max_length=30)),
+                ("email", models.EmailField(max_length=254)),
+                (
+                    "employment_status",
+                    models.CharField(
+                        choices=[
+                            ("AC", "Active"),
+                            ("FR", "Fired"),
+                            ("OV", "On vacation"),
+                            ("SL", "Sick leave"),
+                            ("IN", "intern"),
+                        ],
+                        default="AC",
+                        max_length=11,
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='Patient',
+            name="Patient",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('first_name', models.CharField(max_length=30)),
-                ('last_name', models.CharField(max_length=30)),
-                ('email', models.EmailField(max_length=254)),
-                ('phone_number', models.CharField(max_length=20)),
-                ('date_of_birth', models.DateField()),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("first_name", models.CharField(max_length=30)),
+                ("last_name", models.CharField(max_length=30)),
+                ("email", models.EmailField(max_length=254)),
+                ("phone_number", models.CharField(max_length=20)),
+                ("date_of_birth", models.DateField()),
             ],
         ),
         migrations.CreateModel(
-            name='Appointment',
+            name="Appointment",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('datetime', models.DateTimeField()),
-                ('status', models.CharField(choices=[('AC', 'Active'), ('CPCompleted', 'Completed'), ('CN', 'Canceled'), ('MV', 'Moved')], default='AC', max_length=11)),
-                ('doctor', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, to='crm.doctor')),
-                ('patient', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, to='crm.patient')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("datetime", models.DateTimeField()),
+                (
+                    "status",
+                    models.CharField(
+                        choices=[
+                            ("AC", "Active"),
+                            ("CPCompleted", "Completed"),
+                            ("CN", "Canceled"),
+                            ("MV", "Moved"),
+                        ],
+                        default="AC",
+                        max_length=11,
+                    ),
+                ),
+                (
+                    "doctor",
+                    models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, to="crm.doctor"),
+                ),
+                (
+                    "patient",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.PROTECT, to="crm.patient"
+                    ),
+                ),
             ],
         ),
     ]

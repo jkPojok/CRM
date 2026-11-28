@@ -1,11 +1,13 @@
+from crm.views import (
+    AppointmentListCreateView,
+    AppointmentRetrieveUpdateView,
+    DoctorListCreateView,
+    DoctorRetrieveUpdateView,
+    PatientListCreateView,
+    PatientRetrieveUpdateView,
+)
 from django.contrib import admin
 from django.urls import path
-from crm.views import DoctorRetrieveUpdateView
-from crm.views import DoctorListCreateView
-from crm.views import PatientListCreateView
-from crm.views import PatientRetrieveUpdateView
-from crm.views import AppointmentListCreateView
-from crm.views import AppointmentRetrieveUpdateView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
