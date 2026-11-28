@@ -1,6 +1,6 @@
 from django.db import models
+from django.core.validators import RegexValidator
 
-# Create your models here.
 class Doctor(models.Model):
     class EmploymentStatus(models.TextChoices):
         ACTIVE = "AC", "Active"
@@ -12,15 +12,20 @@ class Doctor(models.Model):
     first_name = models.CharField(max_length=30)
     last_name = models.CharField(max_length=30)
     speciality = models.CharField(max_length=30)
-    email = models.EmailField()
+    email = models.EmailField(unique=True)
     employment_status = models.CharField(max_length=11, choices=EmploymentStatus.choices, default=EmploymentStatus.ACTIVE)
 
 
 class Patient(models.Model):
+    phone_validator = RegexValidator( 
+        regex=r"^\+7\d{10}$",
+        message="Phone number must follow the format: '+71234567890'"
+    )
+
     first_name = models.CharField(max_length=30)
     last_name = models.CharField(max_length=30)
-    email = models.EmailField()
-    phone_number = models.CharField(max_length=20)
+    email = models.EmailField(unique=True)
+    phone_number = models.CharField(max_length=20, unique=True, validators=[phone_validator])
     date_of_birth = models.DateField()
 
 class Appointment(models.Model):
